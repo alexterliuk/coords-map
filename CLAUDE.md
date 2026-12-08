@@ -13,7 +13,6 @@ Steps from `task.txt`: (1) mockup is done (Design canvas https://claude.ai/artif
   2. The user picks a globally unique app name; update `app` in `fly.toml`.
   3. Then Claude runs `fly apps create`, `fly volumes create coords_data --region fra --size 1`, `fly deploy --ha=false`, and checks the live site.
 - The user chose Fly.io over Heroku because Heroku's disk is wiped on restart (SQLite would lose maps) and it costs about twice as much.
-- Not a git repository yet; offer `git init` + first commit.
 
 ## Commands
 
