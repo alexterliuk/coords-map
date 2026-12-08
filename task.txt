@@ -1,0 +1,42 @@
+# Task
+Make an app where one can paste coordinates and get a map with marked coordinates. Suggest where to deploy a site.
+
+# Concept
+Home page shows text area where a user pastes coordinates. Each coord may have a description. A one-line gap separates coords (but no gap between a coord and its description). A user clicks button 'Show map' and it opens a page with a map with marked coords. Text area is shown as a window on map and is collapsed to 3 lines height. When a user clicks on coord mark, associated text block (coord + description if any) is scrolled to in text area, and is highlighted with light yellow color.
+
+There is a 'Copy link' button on page. And a note beside 'The map expires on <time><date>'.
+
+When a user clicks 'Show map', the given text is sent to backend which creates a new data record in sqlite db and returns an id. This id is used in link - https://<sitename-and-domain>/maps#<id>. A record is stored 72 hours and then is removed from db. If a user follows an expired link, note 'The map with id <id> has been removed. You can create a new one', and a text area is shown.
+
+# Steps.
+1. Suggest mockup.
+2. Create a project, make an app.
+3. Suggest a cloud service where to publish the app.
+4. Help with publishing.
+
+Please, assume I am a middle software engineer, so make short commentaries about logic in the codebase.
+
+# User given coords examples
+
+"ГОРЯНЕ
+50.0827619, 37.3815457;
+50.0827726, 37.3815617;
+50.0827728 37.3815619;
+
+ВЕЛИКИЙ БУРЛУК
+50.0576202, 37.3903665;
+"
+
+"ХАРКІВ
+37 UCR 05036 39200,
+37UCR0172740294
+"
+
+"4.9 км півд. зах. НОВОУЖВИНІВКА
+49.9967369, 37.5883332 - АВ;
+lorem ipsum nominis parcetur
+
+Another item is on the way,
+село Малий Бурлук
+37U CR 91857 55007
+"

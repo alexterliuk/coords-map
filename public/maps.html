@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · Coords Map</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- View 1: the map. Shown when the id in the hash exists. -->
+<div class="map-view" id="map-view" hidden>
+  <div id="map" role="region" aria-label="Map with marked coordinates"></div>
+  <div class="loading" id="loading">Loading map…</div>
+
+  <div class="topbar">
+    <a class="chip brand" href="/">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      <span>Coords Map</span>
+    </a>
+    <div class="actions">
+      <span class="expires">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        The map expires on <strong id="expires-at"></strong>
+      </span>
+      <button type="button" class="btn-primary" id="copy-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span>Copy link</span>
+      </button>
+      <a class="btn-secondary" href="/">New map</a>
+    </div>
+  </div>
+
+  <section class="text-window" id="text-window" aria-label="Pasted text">
+    <div class="text-window__head">
+      <span><strong>Your text</strong> · <span id="summary"></span></span>
+      <button type="button" class="icon-btn" id="toggle" aria-expanded="false" aria-controls="blocks">
+        <span>Expand</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="text-window__body" id="blocks"></div>
+  </section>
+</div>
+
+<!-- View 2: unknown or expired id. -->
+<div class="page" id="removed-view" hidden>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span>Coords Map</span>
+      </a>
+    </div>
+  </header>
+  <main class="content">
+    <div class="notice" role="status">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <p id="removed-message"></p>
+    </div>
+    <form class="compose" id="compose">
+      <label for="coords">Coordinates</label>
+      <textarea id="coords" name="text" rows="14" spellcheck="false" placeholder="ГОРЯНЕ&#10;50.0827619, 37.3815457;&#10;&#10;село Малий Бурлук&#10;37U CR 91857 55007"></textarea>
+      <div class="compose__footer">
+        <span class="compose__status" aria-live="polite">Put an empty line between places. Maps are kept for 72 hours.</span>
+        <button type="submit" class="btn-primary">
+          Show map
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script type="module" src="/js/maps.js"></script>
+</body>
+</html>
