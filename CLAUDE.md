@@ -6,12 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Steps from `task.txt`: (1) mockup is done (Design canvas https://claude.ai/artifact/LwnJTncsHpz7ZCMmsQdkGt), (2) app is built, (3) host chosen: Fly.io (`Dockerfile`, `fly.toml`, single machine + volume `coords_data` at `/data`), (4) deploy steps are in README.
 
-### Where we stopped (2026-11-28)
-- The app works locally and was checked in headless Chrome (marker click → yellow highlight + scroll). The user is reviewing it on their own and may come back with changes.
-- Not deployed yet. flyctl and Docker are not installed on this machine. Next:
-  1. The user installs flyctl and runs `fly auth login` (interactive, so they run it themselves with `!`).
-  2. The user picks a globally unique app name; update `app` in `fly.toml`.
-  3. Then Claude runs `fly apps create`, `fly volumes create coords_data --region fra --size 1`, `fly deploy --ha=false`, and checks the live site.
+### Where we stopped (2026-12-27)
+- The app works locally. The user reviewed it and translated the interface to Ukrainian; keep all user-facing text (including API errors shown in the form) in Ukrainian.
+- Not deployed yet. flyctl is installed (`~/.fly/bin`) and the user is logged in, but Fly reports that the trial has ended. Next:
+  1. The user adds a credit card at https://fly.io/trial.
+  2. Claude runs `fly apps create coords-map`. App names are globally unique: if it is taken, the user picks another one; update `app` in `fly.toml`.
+  3. Then Claude runs `fly volumes create coords_data --region fra --size 1`, `fly deploy --ha=false`, and checks the live site.
 - The user chose Fly.io over Heroku because Heroku's disk is wiped on restart (SQLite would lose maps) and it costs about twice as much.
 
 ## Commands
@@ -28,6 +28,7 @@ Node ≥20, ESM (`"type": "module"`), Express 5, better-sqlite3, and a vanilla-J
 - `src/db.js`: one `maps` table. Reads filter on `expires_at > now`, so expired rows are hidden even before `purgeExpired` (runs every 10 min in `server.js`) deletes them.
 - `public/js/parser.js`: shared by the browser and the tests. It imports mgrs by a relative path, which is why the vendor copy exists. The server stores only raw text and never parses it.
 - Base layers (`addBaseLayers` in `public/js/maps.js`): Satellite (Esri World Imagery plus Esri place labels, the default) and Map (OSM), with the choice saved in localStorage. The user chose Esri over Google Maps because Google needs an API key with billing attached.
+- `public/js/utils.js`: Ukrainian plural forms for the coordinate and place counts.
 - `public/maps.html`: holds two views, map and removed. The id comes from `location.hash`, so the server never sees it on page load.
 
 ## What is being built

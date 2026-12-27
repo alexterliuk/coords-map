@@ -39,6 +39,15 @@ test('rejects empty text', async () => {
   assert.equal((await post({})).status, 400);
 });
 
+test('rejects too long text with the same JSON error, even over the body limit', async () => {
+  // 100_001 chars hits our length check; 150_000 Cyrillic chars (~300 KB) hits express.json's limit.
+  for (const text of ['a'.repeat(100_001), 'я'.repeat(150_000)]) {
+    const res = await post({ text });
+    assert.equal(res.status, 413);
+    assert.match((await res.json()).error, /текст довший/);
+  }
+});
+
 test('unknown id is 404', async () => {
   const res = await fetch(`${base}/api/maps/zzzzzzzz`);
   assert.equal(res.status, 404);

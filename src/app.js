@@ -24,14 +24,17 @@ export function createApp({ db, now = Date.now }) {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '256kb' }));
 
+  const tooLong = (res) =>
+    res.status(413).json({ error: `текст довший за ${MAX_TEXT_LENGTH} символів` });
+
   // Create a map from pasted text; respond with its id and expiry time.
   app.post('/api/maps', (req, res) => {
     const text = req.body?.text;
     if (typeof text !== 'string' || text.trim() === '') {
-      return res.status(400).json({ error: 'Text is required' });
+      return res.status(400).json({ error: 'введіть текст' });
     }
     if (text.length > MAX_TEXT_LENGTH) {
-      return res.status(413).json({ error: `Text is longer than ${MAX_TEXT_LENGTH} characters` });
+      return tooLong(res);
     }
 
     const createdAt = now();
@@ -46,7 +49,7 @@ export function createApp({ db, now = Date.now }) {
         if (err.code !== 'SQLITE_CONSTRAINT_PRIMARYKEY') throw err;
       }
     }
-    res.status(500).json({ error: 'Could not allocate an id' });
+    res.status(500).json({ error: 'не вдалося згенерувати id, спробуйте ще раз' });
   });
 
   // Read a map. Unknown and expired ids both give 404: the frontend then
@@ -59,6 +62,13 @@ export function createApp({ db, now = Date.now }) {
   });
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
+
+  // A body over the express.json limit fails before the length check above, and
+  // Express would answer with HTML. Send the same JSON error the form expects.
+  app.use('/api', (err, req, res, next) => {
+    if (err.type === 'entity.too.large') return tooLong(res);
+    next(err); // anything else: Express's default handler
+  });
 
   // /maps is one page; the id lives in the URL hash (/maps#<id>), which the
   // browser never sends to the server, so the page reads it and calls the API.
