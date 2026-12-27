@@ -4,6 +4,7 @@
 /* global L */
 import { parseText } from './parser.js';
 import { initCompose } from './compose.js';
+import { getCoordText, getPlaceText } from './utils.js';
 
 const $ = (id) => document.getElementById(id);
 const id = decodeURIComponent(location.hash.slice(1));
@@ -26,7 +27,7 @@ async function load() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     map = await res.json();
   } catch (err) {
-    $('loading').textContent = `Could not load the map: ${err.message}`;
+    $('loading').textContent = `Не вийшло завантажити карту: ${err.message}`;
     return;
   }
   $('loading').remove();
@@ -36,16 +37,16 @@ async function load() {
 function showRemoved() {
   $('map-view').hidden = true;
   $('removed-view').hidden = false;
-  document.title = 'Map removed · Coords Map';
+  document.title = 'Карту видалено · Карта точок';
   // Built with DOM nodes, not innerHTML: the id comes from the URL.
   const msg = $('removed-message');
   const code = document.createElement('code');
   code.textContent = id;
   const link = document.createElement('a');
   link.href = '#coords';
-  link.textContent = 'create a new one';
+  link.textContent = 'створити нову';
   link.addEventListener('click', (e) => { e.preventDefault(); $('coords').focus(); });
-  msg.append('The map with id ', code, ' has been removed. You can ', link, '.');
+  msg.append('Карту ', code, ' було видалено. Ви можете ', link, '.');
   initCompose($('compose'));
   $('coords').focus();
 }
@@ -53,8 +54,8 @@ function showRemoved() {
 // "14:20, 1 Dec 2026" in the viewer's time zone.
 function formatExpiry(ms) {
   const d = new Date(ms);
-  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  const date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const time = d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+  const date = d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'short', year: 'numeric' });
   return `${time}, ${date}`;
 }
 
@@ -66,7 +67,7 @@ function showMap(record) {
   const places = blocks.filter((b) => b.coords.length).length;
 
   $('expires-at').textContent = formatExpiry(record.expiresAt);
-  $('summary').textContent = `${count} ${count === 1 ? 'coordinate' : 'coordinates'} · ${places} ${places === 1 ? 'place' : 'places'}`;
+  $('summary').textContent = `${getCoordText(count)} в ${getPlaceText(places)}`;
 
   const map = L.map('map', { zoomControl: false });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -143,7 +144,7 @@ function showMap(record) {
   toggle.addEventListener('click', () => {
     const open = win.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('span').textContent = open ? 'Collapse' : 'Expand';
+    toggle.querySelector('span').textContent = open ? 'Згорнути' : 'Розгорнути';
     if (selected >= 0) setTimeout(() => box.scrollTo({ top: blockEls[markers[selected].blockIndex].offsetTop }), 260);
   });
 
@@ -153,12 +154,12 @@ function showMap(record) {
     const label = copyBtn.querySelector('span');
     try {
       await navigator.clipboard.writeText(location.href);
-      label.textContent = 'Link copied';
+      label.textContent = 'Лінк скопійовано';
     } catch {
       // Clipboard API needs HTTPS (or localhost); fall back to a prompt.
-      window.prompt('Copy this link:', location.href);
+      window.prompt('Скопіювати цей лінк:', location.href);
     }
-    setTimeout(() => { label.textContent = 'Copy link'; }, 2000);
+    setTimeout(() => { label.textContent = 'Скопіювати лінк'; }, 2000);
   });
 }
 

@@ -1,8 +1,7 @@
 // The "paste text → Show map" form. Used on the home page and on the
 // "map has been removed" screen.
 import { parseText } from './parser.js';
-
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+import { getCoordText, getPlaceText } from './utils.js';
 
 export function initCompose(form) {
   const textarea = form.querySelector('textarea');
@@ -22,8 +21,8 @@ export function initCompose(form) {
     const places = blocks.filter((b) => b.coords.length).length;
     button.disabled = count === 0;
     status.innerHTML = count
-      ? `Found <strong>${plural(count, 'coordinate', 'coordinates')}</strong> in <strong>${plural(places, 'place', 'places')}</strong>`
-      : 'No coordinates found yet';
+      ? `Знайдено <strong>${getCoordText(count)}</strong> в <strong>${getPlaceText(places)}</strong>`
+      : 'Координати не знайдені';
   }
 
   textarea.addEventListener('input', update);
@@ -43,7 +42,7 @@ export function initCompose(form) {
       // From the map page this only changes the hash; maps.js reloads on hashchange.
       location.assign(`/maps#${data.id}`);
     } catch (err) {
-      status.textContent = `Could not create the map: ${err.message}`;
+      status.textContent = `Не вийшло створити карту: ${err.message}`;
       status.classList.add('is-error');
       button.disabled = false;
     }

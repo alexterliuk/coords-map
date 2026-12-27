@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coords Map</title>
+<title>Карта точок</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,43 +16,43 @@
     <div class="site-header__inner">
       <a class="brand" href="/">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        <span>Coords Map</span>
+        <span>Карта точок</span>
       </a>
     </div>
   </header>
 
   <main class="content">
     <div class="intro">
-      <h1>Paste coordinates, get a map</h1>
-      <p>One place per block. Put an empty line between places. A description can go right above or below its coordinates.</p>
+      <h1>Робите карту з координатами</h1>
+      <p>Можна додати опис до координати. Щоб розділити дані, введіть порожню строку.</p>
     </div>
 
     <div class="compose-row">
       <form class="compose" id="compose">
-        <label for="coords">Coordinates</label>
-        <textarea id="coords" name="text" rows="16" spellcheck="false" autofocus placeholder="ГОРЯНЕ&#10;50.0827619, 37.3815457;&#10;&#10;село Малий Бурлук&#10;37U CR 91857 55007"></textarea>
+        <label for="coords">Ваш текст</label>
+        <textarea id="coords" name="text" rows="16" spellcheck="false" autofocus placeholder="Приклад:&#10;&#10;ГОРЯНЕ&#10;50.0827619, 37.3815457;&#10;&#10;село Малий Бурлук&#10;37U CR 91857 55007"></textarea>
         <div class="compose__footer">
-          <span class="compose__status" aria-live="polite">Paste your text above</span>
+          <span class="compose__status" aria-live="polite">Введіть дані</span>
           <button type="submit" class="btn-primary">
-            Show map
+            Показати карту
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </button>
         </div>
       </form>
 
       <aside class="formats">
-        <h2>Supported formats</h2>
+        <h2>Формат даних</h2>
         <div class="formats__group">
-          <span>Decimal degrees, comma or space</span>
+          <span>Градуси</span>
           <code>50.0576202, 37.3903665;</code>
           <code>50.0827728 37.3815619</code>
         </div>
         <div class="formats__group">
-          <span>MGRS, any spacing</span>
+          <span>MGRS</span>
           <code>37U CR 91857 55007</code>
           <code>37UCR0172740294</code>
         </div>
-        <p>Anyone with the link can open the map. It is deleted after 72 hours.</p>
+        <p>Строк дії карти - 72 години, після чого дані видаляються.</p>
       </aside>
     </div>
   </main>
