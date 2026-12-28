@@ -4,14 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Steps from `task.txt`: (1) mockup is done (Design canvas https://claude.ai/artifact/LwnJTncsHpz7ZCMmsQdkGt), (2) app is built, (3) host chosen: Fly.io (`Dockerfile`, `fly.toml`, single machine + volume `coords_data` at `/data`), (4) deploy steps are in README.
+Steps from `task.txt`: (1) mockup is done (Design canvas https://claude.ai/artifact/LwnJTncsHpz7ZCMmsQdkGt), (2) app is built, (3) host chosen: Fly.io (`Dockerfile`, `fly.toml`, single machine + volume `coords_data` at `/data`), (4) deployed; steps are in README.
 
-### Where we stopped (2026-12-27)
-- The app works locally. The user reviewed it and translated the interface to Ukrainian; keep all user-facing text (including API errors shown in the form) in Ukrainian.
-- Not deployed yet. flyctl is installed (`~/.fly/bin`) and the user is logged in, but Fly reports that the trial has ended. Next:
-  1. The user adds a credit card at https://fly.io/trial.
-  2. Claude runs `fly apps create coords-map`. App names are globally unique: if it is taken, the user picks another one; update `app` in `fly.toml`.
-  3. Then Claude runs `fly volumes create coords_data --region fra --size 1`, `fly deploy --ha=false`, and checks the live site.
+### Where we stopped (2026-12-28)
+- Live at https://coords-map.fly.dev (Fly app `coords-map`, region `fra`, one machine + 1 GB volume `coords_data`). Checked: pages, assets, API, and that a map survives a machine restart.
+- To update: `fly deploy --ha=false` (flyctl is in `~/.fly/bin`).
+- The user reviewed the app and translated the interface to Ukrainian; keep all user-facing text (including API errors shown in the form) in Ukrainian.
 - The user chose Fly.io over Heroku because Heroku's disk is wiped on restart (SQLite would lose maps) and it costs about twice as much.
 
 ## Commands
